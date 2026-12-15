@@ -39,3 +39,8 @@ jobs:
       - name: Validate DAB bundle
         working-directory: databricks-dab-demo
         run: databricks bundle validate -t test
+
+      - name: deploy DAB bundle
+        working-directory: databricks-dab-demo
+        run: databricks bundle deploy -t test
+
