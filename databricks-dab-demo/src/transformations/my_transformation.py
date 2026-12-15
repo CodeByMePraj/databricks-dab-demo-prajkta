@@ -2,10 +2,9 @@
 from pyspark import pipelines as dp
 
 # Source and Auto Loader schema paths
-source_path = "/Volumes/databricks_ukwest/student_performance/student_data_volume/incoming_data"
+source_path = "/Volumes/tata_new_databricks/student10_etl_modern/student10_student_data_volume/incoming_data"
 
-schema_path = "/Volumes/databricks_ukwest/student_performance/student_data_volume/autoloader_schema/"
-
+schema_path = "/Volumes/tata_new_databricks/student10_etl_modern/student10_student_data_volume/autoloader_schema/"
 @dp.table(
     name="student_performance_bronze_sdp",
     comment="Raw student performance data ingested using Auto Loader"
