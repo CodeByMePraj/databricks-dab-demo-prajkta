@@ -1,0 +1,30 @@
+
+name: Databricks DAB CI/CD
+
+on:
+  push:
+    branches:
+      - master
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate DAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: checking databricks cli 
+        #working-directory: databricks-dab-demo
+        run: |
+            echo "Checking Databricks CLI version"
+            databricks --version

@@ -1,0 +1,8 @@
+
+resources:
+  schemas:
+    student_performance:
+      name: ${var.schema}
+      catalog_name: ${var.catalog}
+      comment: "Schema managed by Databricks Asset Bundles"
+

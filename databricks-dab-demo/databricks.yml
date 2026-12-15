@@ -1,0 +1,35 @@
+
+bundle:
+  name: student_performance_dab
+  engine: direct
+
+include:
+  - resources/*.yml
+variables:
+  catalog:
+    description: Existing Unity Catalog catalog
+    default: databricks_ukwest
+
+  schema:
+    description: New schema created by DAB
+    default: student_performance
+
+  volume:
+    description: New volume created by DAB
+    default: student_data_volume
+
+targets:
+  test:
+    mode: production
+    default: true
+
+    workspace:
+      host: https://adb-7405619484706556.16.azuredatabricks.net
+      root_path: /Workspace/Users/ashutoshh@delvex.io/.bundle/${bundle.name}/${bundle.target}
+
+
+    variables:
+      catalog: databricks_ukwest
+      schema: student_performance
+      volume: student_data_volume
+

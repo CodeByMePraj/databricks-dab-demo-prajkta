@@ -1,0 +1,10 @@
+
+resources:
+  volumes:
+    student_data_volume:
+      name: ${var.volume}
+      catalog_name: ${var.catalog}
+      schema_name: ${var.schema}
+      volume_type: MANAGED
+      comment: "Volume managed by Databricks Asset Bundles"
+

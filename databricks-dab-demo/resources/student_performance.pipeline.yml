@@ -1,0 +1,18 @@
+
+resources:
+  pipelines:
+    student_performance_pipeline:
+      name: student_performance_pipeline
+
+      catalog: ${var.catalog}
+      schema: ${var.schema}
+
+      serverless: true
+      continuous: false
+      edition: ADVANCED
+
+
+      libraries:
+        - glob:
+            include: ../src/transformations/**
+
