@@ -44,3 +44,12 @@ jobs:
         working-directory: databricks-dab-demo
         run: databricks bundle deploy -t test
 
+      - name: Verify deployment
+        working-directory: databricks-dab-demo
+        run: databricks bundle status -t test
+
+        # delete DAB bundle
+      - name: Delete DAB bundle
+        working-directory: databricks-dab-demo
+        run: databricks bundle delete -t test
+
