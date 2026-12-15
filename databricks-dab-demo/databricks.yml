@@ -24,12 +24,12 @@ targets:
     default: true
 
     workspace:
-      host: https://adb-7405619484706556.16.azuredatabricks.net
-      root_path: /Workspace/Users/ashutoshh@delvex.io/.bundle/${bundle.name}/${bundle.target}
+      host: https://adb-7405618421795651.11.azuredatabricks.net/
+      root_path: /Workspace/Users/student10@delvex.io/.bundle/${bundle.name}/${bundle.target}
 
 
     variables:
-      catalog: databricks_ukwest
-      schema: student_performance
-      volume: student_data_volume
+      catalog: tata_new_databricks
+      schema: student10_etl_modern
+      volume: student10_student_data_volume
 
