@@ -2,19 +2,25 @@
 name: Databricks DAB CI/CD
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - master
 
-  workflow_dispatch:
-
 permissions:
+  id-token: write
   contents: read
 
 jobs:
   validate:
-    name: Validate DAB
+    name: Authenticate and Test Databricks
     runs-on: ubuntu-latest
+    environment: test
+
+    env:
+      DATABRICKS_AUTH_TYPE: github-oidc
+      DATABRICKS_HOST: ${{ vars.DATABRICKS_HOST }}
+      DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
 
     steps:
       - name: Checkout repository
@@ -23,8 +29,15 @@ jobs:
       - name: Install Databricks CLI
         uses: databricks/setup-cli@main
 
-      - name: checking databricks cli 
-        #working-directory: databricks-dab-demo
-        run: |
-            echo "Checking Databricks CLI version"
-            databricks --version
+      - name: Verify Databricks identity
+        run: databricks current-user me
+
+      - name: List workspace root
+        run: databricks workspace list /
+
+      - name: List Unity Catalog catalogs
+        run: databricks catalogs list
+
+      - name: Validate DAB bundle
+        working-directory: databricks-dab-demo
+        run: databricks bundle validate -t test
