@@ -23,8 +23,12 @@ jobs:
       - name: Install Databricks CLI
         uses: databricks/setup-cli@main
 
+
       - name: checking databricks cli 
         #working-directory: databricks-dab-demo
         run: |
             echo "Checking Databricks CLI version"
             databricks --version
+
+      - name: checking databricks auth profile name
+        run: databricks auth profiles
