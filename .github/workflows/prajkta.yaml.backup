@@ -49,7 +49,7 @@ jobs:
         run: databricks bundle status -t test
 
         # destroy DAB bundle
-      - name: destroy DAB bundle
-        working-directory: databricks-dab-demo
-        run: databricks bundle destroy -t test --auto-approve=true
+     # - name: destroy DAB bundle
+     #   working-directory: databricks-dab-demo
+     #   run: databricks bundle destroy -t test --auto-approve=true
 
