@@ -36,3 +36,6 @@ jobs:
 
       - name: checking databricks auth profile name
         run: databricks auth profiles
+
+      - name: checking databricks auth profile name verify 
+        run: databricks workspace  list / 
